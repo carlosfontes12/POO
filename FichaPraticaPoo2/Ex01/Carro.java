@@ -8,11 +8,13 @@ public class Carro {
     private int anoFabrico;
     private int potencia;
     private int cilindrada;
-    private String tipoCombustivel;
+    private TipoCombustivel tipoCombustivel;
     private double consumoLitros100Km;
 
     //constructor
-    public Carro(String marca, String modelo, String cor, int anoFabrico, int potencia, int cilindrada, String tipoCombustivel, double consumoLitros100Km) {
+
+
+    public Carro(String marca, String modelo, String cor, int anoFabrico, int potencia, int cilindrada, TipoCombustivel tipoCombustivel, double consumoLitros100Km) {
         this.marca = marca;
         this.modelo = modelo;
         this.cor = cor;
@@ -48,7 +50,7 @@ public class Carro {
         return cilindrada;
     }
 
-    public String getTipoCombustivel() {
+    public TipoCombustivel getTipoCombustivel() {
         return tipoCombustivel;
     }
 
@@ -81,7 +83,7 @@ public class Carro {
         this.cilindrada = cilindrada;
     }
 
-    public void setTipoCombustivel(String tipoCombustivel) {
+    public void setTipoCombustivel(TipoCombustivel tipoCombustivel) {
         this.tipoCombustivel = tipoCombustivel;
     }
 
@@ -89,24 +91,66 @@ public class Carro {
         this.consumoLitros100Km = consumoLitros100Km;
     }
 
-    //enum para os tipos de combustivel disponíveis
-    enum TipoCombustivel {
-        GASOLINA, DIESEL, GPL
-    }
 
     //método para ligar o carro
     public void ligar() {
         int idade = 2026 - anoFabrico;
 
-        if (idade > 30 && tipoCombustivel.equals("DIESEL")) {
+        if (idade > 30 && tipoCombustivel.equals(TipoCombustivel.DIESEL)) {
             System.out.println("Deita um pouco de fumo... Custa a pegar... O carro está ligado! Vrum-vrum-vrum");
-        } else if (idade > 30 && !tipoCombustivel.equals("DIESEL")) {
+        } else if (idade > 30 && !tipoCombustivel.equals(TipoCombustivel.DIESEL)) {
             System.out.println("Custa a pegar... O carro está ligado! Vrum-vrum-vrum");
         } else if (idade <= 30 && potencia >= 250) {
             System.out.println("O carro está ligado! VRUUMMMMMMMMMM");
         } else {
             System.out.println("O carro está ligado! Vruuummmm");
         }
-
     }
+
+
+    public int idade() {
+
+        return 2026 - this.anoFabrico;
+    }
+
+    public Carro corrida(Carro adversario) {
+        // 1. Critério: Potência (ganha o maior)
+        if (this.potencia > adversario.potencia) {
+            return this;
+        } else if (this.potencia < adversario.potencia) {
+            return adversario;
+        }
+
+        // 2. Desempate: Cilindrada (ganha o maior)
+        if (this.cilindrada > adversario.cilindrada) {
+            return this;
+        } else if (this.cilindrada < adversario.cilindrada) {
+            return adversario;
+        }
+
+        // 3. Desempate: Idade (nota: verifica se ganha o mais novo ou o mais velho)
+        if (this.idade() > adversario.idade()) {
+            return this;
+        } else if (this.idade() < adversario.idade()) {
+            return adversario;
+        }
+
+        // Se empatar em todos os critérios
+        System.out.println("Empate");
+        return null;
+    }
+
+    public void exibirDetalhes(){
+        System.out.println(this.marca + " |" + this.modelo + "| " + this.cor);
+    }
+
+    public double calcularConsumo(double distancia) {
+
+        double consumo = (this.consumoLitros100Km / distancia) * 100;
+
+        return consumo;
+    }
+
+
 }
+
