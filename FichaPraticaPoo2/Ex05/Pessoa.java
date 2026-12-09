@@ -62,11 +62,9 @@ public class Pessoa {
     
 
     public void exibirDetalhes() {
-        System.out.println("Nome: " + nome);
-        System.out.println("Idade: " + idade);
-        System.out.println("Cidade: " + cidade);
-        System.out.println("Email: " + email);
-        System.out.println("Telemovel: " + telemovel);
-    }
+        System.out.println("Nome: " + nome + " | Idade: " + idade + " | Cidade: " + cidade + " | Email: " + email + "| Telemovel: " + telemovel);
+
+}
+
 
 }
